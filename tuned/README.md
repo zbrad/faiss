@@ -24,10 +24,10 @@ It keeps `dist/`, `wheel/`, `releases/`, `ccache/` and `cuvs/`.
 
 ## Other files
 
-- `common-data/`, `common.sh`: vendored from tuned-common; refresh with `sync-common.sh`, do not hand-edit.
+- `common-data/`, `common.sh`: vendored from tuned-common; refresh with tuned-common's `tools/vendor.py` (record: `vendor.json`), do not hand-edit.
 - `repo.env`: faiss's own build settings (BLAS, SIMD level, SWIG and make targets).
 - `verify_environment.py`: checks the wheel build environment for the target CUDA version.
-- `compliance.conf` (when tracked): read by tuned-common's `tools/tuned_compliance.sh`.
+- `compliance.conf` (when tracked): read by tuned-common's `tools/tuned_compliance.py`.
 
 Layout and naming rules are in tuned-common's `docs/ARCHITECTURE.md`.
 
