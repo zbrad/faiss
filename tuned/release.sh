@@ -14,7 +14,7 @@
 # (docs/ARCHITECTURE.md, tuned-common); this file adds only the faiss-specific wheel gate.
 #
 # The release is named by the date label package.sh allocated (the native tag
-# v0.<YYYYMMDD>.<seq>-<variant>-<cuda>), read from package-info.txt and never recomputed here: the notes
+# v<upstream>-<YYYYMMDD>.<seq>-<variant>-<cuda>; v0.<YYYYMMDD>.<seq>-... before 2026-12-12), read from package-info.txt and never recomputed here: the notes
 # commit moves HEAD and its date. The upstream version only appears in the title.
 set -uo pipefail
 

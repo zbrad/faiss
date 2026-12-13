@@ -36,12 +36,12 @@ resolve_cuvs_release() {
     local tag tarball dl_dir=""
     if [[ -n "${CUVS_RELEASE_TARBALL:-}" ]]; then
         # A cuvs package built locally by cuvs's tuned/package.sh before it is published
-        # (cuvs/tuned/build/<cuda>/dist/libcuvs-0.<date>.<seq>-<variant>-<cuda>.tar.gz). The tag is derived from the
+        # (cuvs/tuned/build/<cuda>/dist/libcuvs-<upstream>-<date>.<seq>-<variant>-<cuda>.tar.gz, or the older 0.<date>.<seq> form). The tag is derived from the
         # file name and always re-extracted; the marker below records it, so a later normal run (whose newest
         # published tag differs) fetches the published release instead of reusing this one.
         [[ -f "${CUVS_RELEASE_TARBALL}" ]] || { echo "ERROR: CUVS_RELEASE_TARBALL=${CUVS_RELEASE_TARBALL} does not exist." >&2; exit 1; }
         tag="$(basename "${CUVS_RELEASE_TARBALL}" .tar.gz)"; tag="v${tag#libcuvs-}"
-        [[ "${tag}" =~ ^v0\.[0-9]{8}\.[0-9]+-${variant}-${cuda_tag}$ ]] || { echo "ERROR: ${tag} does not look like a cuvs ${variant}-${cuda_tag} date-label package name." >&2; exit 1; }
+        [[ "${tag}" =~ ^v(0\.[0-9]{8}\.[0-9]+|[0-9]+(\.[0-9]+){0,3}-[0-9]{8}\.[0-9]+)-${variant}-${cuda_tag}$ ]] || { echo "ERROR: ${tag} does not look like a cuvs ${variant}-${cuda_tag} date-label package name." >&2; exit 1; }
         tarball="${CUVS_RELEASE_TARBALL}"
         echo "Using local, unpublished cuVS package: ${tarball} (${tag})"
     else
