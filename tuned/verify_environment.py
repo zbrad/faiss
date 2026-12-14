@@ -45,12 +45,13 @@ def check_python():
         print(f"  ✓ Python found")
         print(f"    {version}")
         
-        # Check Python version >= 3.10
-        req_version = (3, 10)
-        if sys.version_info >= req_version:
-            print(f"    ✓ Version {req_version[0]}.{req_version[1]}+")
+        # Check Python version >= 3.14.10, tuned-common's _GPU_TUNED_PY_MIN (the fleet minimum)
+        req_version = (3, 14, 10)
+        req_text = ".".join(map(str, req_version))
+        if sys.version_info[:3] >= req_version:
+            print(f"    ✓ Version {req_text}+")
         else:
-            print(f"    ✗ Version >= {req_version[0]}.{req_version[1]} required")
+            print(f"    ✗ Version >= {req_text} required")
             return False
         return True
     else:
