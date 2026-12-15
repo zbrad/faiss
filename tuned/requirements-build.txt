@@ -11,8 +11,9 @@ swig==4.2.0
 numpy
 scipy
 
-# full_test.sh and smoke_test.sh run pytest.
-pytest
+# full_test.sh and smoke_test.sh run pytest; pytest>=9.2.0 is the fleet's one pytest limit (GPU_TUNED_PYTEST_SPEC,
+# tuned-common f64a6f7; user, 2026-12-14).
+pytest>=9.2.0
 
 # setup.py bdist_wheel.
 wheel
